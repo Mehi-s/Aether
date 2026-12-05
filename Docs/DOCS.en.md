@@ -731,6 +731,7 @@ Every flag has an equivalent variable. Flags win when both are set.
 | `AETHER_MIM_PEERS` | force both masque hops, or `auto` to always scan |
 | `AETHER_ROUTE_SNIFF`, `AETHER_ROUTE_SNIFF_MS` | reading the server name off the first bytes |
 | `AETHER_WG_STALE_SECS` | silence before a wireguard tunnel counts as dead |
+| `AETHER_MASQUE_IDLE_SECS` | silence before a MASQUE tunnel is closed; raise it on a link that drops for minutes (default `300`) |
 | `AETHER_MASQUE_H2_KEEPALIVE_SECS`, `_TIMEOUT_SECS` | HTTP/2 keepalive |
 | `AETHER_IRONCLAD_PORT` | port the ironclad scan makes its real request to |
 | `AETHER_REPROVISION` | replace an identity Cloudflare refused |

@@ -125,7 +125,7 @@ fn h2_keepalive_timeout() -> Duration {
         .and_then(|v| v.parse::<u64>().ok())
         .filter(|&v| v > 0)
         .map(|v| v.min(86_400))
-        .unwrap_or(20);
+        .unwrap_or_else(|| masque::idle_timeout().as_secs());
     Duration::from_secs(secs)
 }
 

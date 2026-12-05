@@ -484,6 +484,7 @@ Environment variables:
   AETHER_MASQUE_VALIDATE_SECS      --validate-secs, MASQUE side
   AETHER_WG_VALIDATE_SECS          --validate-secs, WireGuard side
   AETHER_MASQUE_STARTUP_SECS       --startup-secs
+  AETHER_MASQUE_IDLE_SECS          --idle-secs
   AETHER_MASQUE_RECONNECT_SECS     --reconnect-secs, MASQUE side
   AETHER_WG_RECONNECT_SECS         --reconnect-secs, WireGuard side
   AETHER_DNS                       --dns
@@ -543,9 +544,13 @@ Environment variables:
                                    five minutes of starting (default 300)
   AETHER_WG_STALE_SECS             silence on a wireguard tunnel before it counts
                                    as dead (default 10)
+  AETHER_MASQUE_IDLE_SECS          how long a MASQUE tunnel may go without
+                                   hearing from the edge before it is closed
+                                   (default 300)
   AETHER_MASQUE_H2_KEEPALIVE_SECS  HTTP/2 keepalive interval (default 15)
   AETHER_MASQUE_H2_KEEPALIVE_TIMEOUT_SECS
-                                   how long a keepalive may go unanswered (default 20)
+                                   how long a keepalive may go unanswered
+                                   (default: AETHER_MASQUE_IDLE_SECS, 300)
   AETHER_IRONCLAD_PORT             port the ironclad scan makes its real HTTP
                                    request to (default 80)
   AETHER_MAX_CLIENTS               proxy clients served at once; past it new ones
@@ -709,6 +714,7 @@ pub fn parse_args(args: Vec<String>) -> crate::error::Result<Parsed> {
                 set("AETHER_WG_VALIDATE_SECS", &value);
             }
             "--startup-secs" => set("AETHER_MASQUE_STARTUP_SECS", next_value!()),
+            "--idle-secs" => set("AETHER_MASQUE_IDLE_SECS", next_value!()),
             "--reconnect-secs" => {
                 let value = next_value!().clone();
                 set("AETHER_MASQUE_RECONNECT_SECS", &value);

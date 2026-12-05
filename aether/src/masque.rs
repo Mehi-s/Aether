@@ -23,6 +23,25 @@ pub(crate) fn validation_timeout() -> std::time::Duration {
     std::time::Duration::from_secs(secs)
 }
 
+/// How long a MASQUE tunnel may go without hearing from the edge before it is
+/// closed. The default is deliberately longer than a brief outage: a lossy or
+/// filtered link can disappear for a couple of minutes, and a keepalive that is
+/// answered once it returns keeps the same tunnel alive instead of forcing a
+/// reconnect.
+pub fn idle_timeout() -> std::time::Duration {
+    let raw = ["AETHER_MASQUE_IDLE_SECS", "AETHER_MASQUE_IDLE_TIMEOUT_SECS"]
+        .into_iter()
+        .find_map(|key| crate::settings::var(key).ok());
+    std::time::Duration::from_secs(idle_timeout_secs(raw.as_deref()))
+}
+
+fn idle_timeout_secs(raw: Option<&str>) -> u64 {
+    raw.and_then(|v| v.parse::<u64>().ok())
+        .filter(|&v| v > 0)
+        .map(|v| v.min(86_400))
+        .unwrap_or(300)
+}
+
 pub const CAPSULE_ADDRESS_ASSIGN: u64 = 0x01;
 pub const CAPSULE_ADDRESS_REQUEST: u64 = 0x02;
 pub const CAPSULE_ROUTE_ADVERTISEMENT: u64 = 0x03;
@@ -447,5 +466,19 @@ mod tests {
             .expect("h3 decoding")
             .expect("payload");
         assert_eq!(decoded, packet);
+    }
+
+    #[test]
+    fn the_idle_timeout_outlasts_a_brief_outage_and_can_be_raised() {
+        assert_eq!(idle_timeout_secs(None), 300);
+        assert_eq!(idle_timeout_secs(Some("600")), 600);
+    }
+
+    #[test]
+    fn an_idle_timeout_that_is_not_a_positive_number_is_ignored() {
+        for raw in ["", "0", "nope", "-1"] {
+            assert_eq!(idle_timeout_secs(Some(raw)), 300, "{raw:?}");
+        }
+        assert_eq!(idle_timeout_secs(Some("999999")), 86_400);
     }
 }

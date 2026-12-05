@@ -62,13 +62,15 @@ fn max_tcp_pending() -> usize {
 }
 
 pub(crate) fn tcp_keepalive() -> std::time::Duration {
-    let secs = crate::settings::var("AETHER_TCP_KEEPALIVE_SECS")
-        .ok()
-        .and_then(|v| v.parse::<u64>().ok())
+    let raw = crate::settings::var("AETHER_TCP_KEEPALIVE_SECS").ok();
+    std::time::Duration::from_secs(tcp_keepalive_secs(raw.as_deref()))
+}
+
+fn tcp_keepalive_secs(raw: Option<&str>) -> u64 {
+    raw.and_then(|v| v.parse::<u64>().ok())
         .filter(|&v| v > 0)
         .map(|v| v.min(86_400))
-        .unwrap_or(60);
-    std::time::Duration::from_secs(secs)
+        .unwrap_or(crate::consts::DEFAULT_IDLE_SECS)
 }
 
 fn tcp_connect_timeout() -> std::time::Duration {
@@ -1207,6 +1209,16 @@ mod tests {
         assert!(
             saw_teardown,
             "the netstack never closed the socket after the app went away, so it leaks"
+        );
+    }
+
+    #[test]
+    fn the_tcp_keepalive_outlasts_a_brief_outage_and_can_be_raised() {
+        assert_eq!(tcp_keepalive_secs(None), crate::consts::DEFAULT_IDLE_SECS);
+        assert_eq!(tcp_keepalive_secs(Some("600")), 600);
+        assert_eq!(
+            tcp_keepalive_secs(Some("0")),
+            crate::consts::DEFAULT_IDLE_SECS
         );
     }
 

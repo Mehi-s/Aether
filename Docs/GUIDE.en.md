@@ -223,6 +223,7 @@ Every prompt has a variable equivalent. If you set a variable beforehand, Aether
 ### Specific to WireGuard and the classic gool
 
 - `AETHER_WG_KEEPALIVE` (`--keepalive`) — the keepalive packet interval in seconds. Default `5`.
+- `AETHER_WG_STALE_SECS` — how long a WireGuard tunnel may go without valid data before it is treated as dead. Raise it on a link that drops for minutes at a time. Default `300`.
 - `AETHER_WG_NO_DATA_CHECK` (`--no-data-check`) — if set, real data passage is not verified during the scan (faster but less reliable).
 - `AETHER_WG_NO_PROFILE_RETRY` (`--no-profile-retry`) — if set, on a failed scan it does not retry with other noise profiles.
 

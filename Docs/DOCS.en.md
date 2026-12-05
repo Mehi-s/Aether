@@ -587,7 +587,7 @@ suit most setups.
 | --- | --- | --- |
 | `AETHER_MAX_CLIENTS` | 512 to 8192, by resources | clients served at once; past it new ones wait for a free slot |
 | `AETHER_HALF_CLOSE_SECS` | `30` | how long a connection the client has finished sending on may stay silent before it is closed |
-| `AETHER_TCP_KEEPALIVE_SECS` | `60` | idle time before a keep-alive checks the other end of a connection; three unanswered ones close it |
+| `AETHER_TCP_KEEPALIVE_SECS` | `300` | idle time before a keep-alive checks the other end of a connection; three unanswered ones close it |
 | `AETHER_TCP_CONNECT_SECS` | `30` | how long a connection through the tunnel may take to open |
 
 Aether also raises its own open-file limit to the system's hard limit at startup. A
@@ -730,7 +730,7 @@ Every flag has an equivalent variable. Flags win when both are set.
 | `AETHER_MIM_OUTER_PEER`, `AETHER_MIM_INNER_PEER` | force one masque-in-masque hop |
 | `AETHER_MIM_PEERS` | force both masque hops, or `auto` to always scan |
 | `AETHER_ROUTE_SNIFF`, `AETHER_ROUTE_SNIFF_MS` | reading the server name off the first bytes |
-| `AETHER_WG_STALE_SECS` | silence before a wireguard tunnel counts as dead |
+| `AETHER_WG_STALE_SECS` | silence before a wireguard tunnel counts as dead (default `300`) |
 | `AETHER_MASQUE_IDLE_SECS` | silence before a MASQUE tunnel is closed; raise it on a link that drops for minutes (default `300`) |
 | `AETHER_MASQUE_H2_KEEPALIVE_SECS`, `_TIMEOUT_SECS` | HTTP/2 keepalive |
 | `AETHER_IRONCLAD_PORT` | port the ironclad scan makes its real request to |

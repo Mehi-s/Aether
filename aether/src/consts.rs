@@ -29,6 +29,12 @@ pub const CF_CLIENT_VERSION: &str = "a-6.35-4471";
 
 pub const ALPN_H3: &[u8] = b"h3";
 
+/// How long a tunnel or proxied connection may stay silent before it is
+/// treated as dead. Long enough to outlast the multi-minute outages common on
+/// filtered links, so a keepalive answered after the link returns keeps the
+/// same connection alive.
+pub(crate) const DEFAULT_IDLE_SECS: u64 = 300;
+
 pub const CF_CONNECT_PROTOCOL: &str = "cf-connect-ip";
 
 pub const H3_DATAGRAM_00: u64 = 0x276;

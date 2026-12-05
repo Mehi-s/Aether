@@ -225,6 +225,7 @@ Reconnect to it now without rescanning? [Y/n]:
 ### مخصوص WireGuard و gool کلاسیک
 
 - `AETHER_WG_KEEPALIVE` (`--keepalive`) — فاصلهٔ بستهٔ زنده‌نگه‌دار به ثانیه. پیش‌فرض `5`.
+- `AETHER_WG_STALE_SECS` — چند ثانیه تونل WireGuard می‌تواند بدون دادهٔ معتبر بماند تا مرده حساب شود. روی اینترنتی که چند دقیقه قطع می‌شود بیشترش کن. پیش‌فرض `300`.
 - `AETHER_WG_NO_DATA_CHECK` (`--no-data-check`) — اگه این رو بذاری، حین اسکن، عبور واقعیِ داده تأیید نمی‌شه (سریع‌تره ولی مطمئن‌تر نیست).
 - `AETHER_WG_NO_PROFILE_RETRY` (`--no-profile-retry`) — اگه این رو بذاری، در صورت شکست اسکن، با پروفایل‌های نویز دیگه دوباره تلاش نمی‌کنه.
 

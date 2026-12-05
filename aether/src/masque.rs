@@ -39,7 +39,7 @@ fn idle_timeout_secs(raw: Option<&str>) -> u64 {
     raw.and_then(|v| v.parse::<u64>().ok())
         .filter(|&v| v > 0)
         .map(|v| v.min(86_400))
-        .unwrap_or(300)
+        .unwrap_or(consts::DEFAULT_IDLE_SECS)
 }
 
 pub const CAPSULE_ADDRESS_ASSIGN: u64 = 0x01;
@@ -470,14 +470,18 @@ mod tests {
 
     #[test]
     fn the_idle_timeout_outlasts_a_brief_outage_and_can_be_raised() {
-        assert_eq!(idle_timeout_secs(None), 300);
+        assert_eq!(idle_timeout_secs(None), consts::DEFAULT_IDLE_SECS);
         assert_eq!(idle_timeout_secs(Some("600")), 600);
     }
 
     #[test]
     fn an_idle_timeout_that_is_not_a_positive_number_is_ignored() {
         for raw in ["", "0", "nope", "-1"] {
-            assert_eq!(idle_timeout_secs(Some(raw)), 300, "{raw:?}");
+            assert_eq!(
+                idle_timeout_secs(Some(raw)),
+                consts::DEFAULT_IDLE_SECS,
+                "{raw:?}"
+            );
         }
         assert_eq!(idle_timeout_secs(Some("999999")), 86_400);
     }

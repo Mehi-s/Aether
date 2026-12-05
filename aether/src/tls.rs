@@ -1042,6 +1042,11 @@ fn announce_once(message: String) {
     }
 }
 
+/// How long the QUIC tunnel may stay silent, see [`crate::masque::idle_timeout`].
+pub(crate) fn idle_timeout() -> std::time::Duration {
+    crate::masque::idle_timeout()
+}
+
 pub fn build_config(params: &TlsParams) -> Result<quiche::Config> {
     let mut builder =
         SslContextBuilder::new(SslMethod::tls()).map_err(|e| AetherError::Tls(e.to_string()))?;
@@ -1078,7 +1083,7 @@ pub fn build_config(params: &TlsParams) -> Result<quiche::Config> {
         .set_application_protos(&[consts::ALPN_H3])
         .map_err(AetherError::Quic)?;
 
-    config.set_max_idle_timeout(120_000);
+    config.set_max_idle_timeout(idle_timeout().as_millis() as u64);
     config.set_max_recv_udp_payload_size(1350);
     config.set_max_send_udp_payload_size(1350);
     config.set_initial_max_data(10_000_000);

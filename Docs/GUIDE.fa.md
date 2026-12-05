@@ -218,6 +218,7 @@ Reconnect to it now without rescanning? [Y/n]:
 - `AETHER_MASQUE_NO_DATA_CHECK` (`--no-data-check`) — اگه این رو بذاری، فقط `:status 200` کافیه؛ پروب end-to-end دیتاپلین انجام نمی‌شه.
 - `AETHER_MASQUE_VALIDATE_SECS` (`--validate-secs`) — چند ثانیه صبر کنه تا پروب دیتاپلین موفق بشه قبل از اینکه از یه گیت‌وی صرف‌نظر کنه. پیش‌فرض `10`.
 - `AETHER_MASQUE_STARTUP_SECS` (`--startup-secs`) — مهلت کلی برای اتصال TCP/QUIC، TLS، CONNECT-IP و تأیید اولیهٔ دیتاپلین. پیش‌فرض `30`.
+- `AETHER_MASQUE_IDLE_SECS` (`--idle-secs`) — چند ثانیه تونل MASQUE می‌تواند بدون شنیدن از سمت سرور بماند تا بسته شود. روی اینترنتی که چند دقیقه قطع می‌شود بیشترش کن. پیش‌فرض `300`.
 - `AETHER_MASQUE_RECONNECT_SECS` (`--reconnect-secs`) — تأخیر قبل از اتصال خودکار دوباره بعد از قطع تونل MASQUE یا شکست تأیید. پیش‌فرض `2`.
 - `AETHER_WG_RECONNECT_SECS` — تأخیر قبل از اتصال خودکار دوباره بعد از قطع تونل WireGuard. پیش‌فرض `2`.
 

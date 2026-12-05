@@ -347,13 +347,15 @@ fn health_check_pause() -> Duration {
 }
 
 fn wg_stale_timeout() -> Duration {
-    let secs = crate::settings::var("AETHER_WG_STALE_SECS")
-        .ok()
-        .and_then(|v| v.parse::<u64>().ok())
+    let raw = crate::settings::var("AETHER_WG_STALE_SECS").ok();
+    Duration::from_secs(stale_timeout_secs(raw.as_deref()))
+}
+
+fn stale_timeout_secs(raw: Option<&str>) -> u64 {
+    raw.and_then(|v| v.parse::<u64>().ok())
         .filter(|&v| v > 0)
         .map(|v| v.min(86_400))
-        .unwrap_or(10);
-    Duration::from_secs(secs)
+        .unwrap_or(crate::consts::DEFAULT_IDLE_SECS)
 }
 
 fn ipv4_checksum(header: &[u8]) -> u16 {
@@ -806,6 +808,16 @@ mod tests {
             assert!(addr.parse::<std::net::Ipv6Addr>().is_ok(), "{entry}");
             assert!(bits.parse::<u8>().is_ok(), "{entry}");
         }
+    }
+
+    #[test]
+    fn the_stale_timeout_outlasts_a_brief_outage_and_can_be_raised() {
+        assert_eq!(stale_timeout_secs(None), crate::consts::DEFAULT_IDLE_SECS);
+        assert_eq!(stale_timeout_secs(Some("600")), 600);
+        assert_eq!(
+            stale_timeout_secs(Some("0")),
+            crate::consts::DEFAULT_IDLE_SECS
+        );
     }
 
     #[test]

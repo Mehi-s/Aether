@@ -519,7 +519,7 @@ cargo build --release --bin aether   # فقط باینری
 | `AETHER_WIW_OUTER_PEER`، `AETHER_WIW_INNER_PEER` | تحمیل یکی از هاپ‌های WARP در WARP |
 | `AETHER_WIW_PEERS` | تحمیل هر دو هاپ، یا `auto` برای اسکن همیشگی |
 | `AETHER_ROUTE_SNIFF`، `AETHER_ROUTE_SNIFF_MS` | خواندن نام سرور از بایت‌های اول |
-| `AETHER_WG_STALE_SECS` | سکوتی که بعدش تونل وایرگارد مرده حساب می‌شود |
+| `AETHER_WG_STALE_SECS` | سکوتی که بعدش تونل وایرگارد مرده حساب می‌شود (پیش‌فرض `300`) |
 | `AETHER_MASQUE_IDLE_SECS` | سکوتی که بعدش تونل MASQUE بسته می‌شود؛ برای اینترنت ناپایدار بیشترش کن (پیش‌فرض `300`) |
 | `AETHER_MASQUE_H2_KEEPALIVE_SECS`، `_TIMEOUT_SECS` | زنده‌نگه‌داری HTTP/2 |
 | `AETHER_IRONCLAD_PORT` | پورتی که اسکن ironclad درخواست واقعی‌اش را به آن می‌زند |

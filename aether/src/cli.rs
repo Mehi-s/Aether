@@ -543,7 +543,7 @@ Environment variables:
                                    its tunnel ended twice in a row, each time within
                                    five minutes of starting (default 300)
   AETHER_WG_STALE_SECS             silence on a wireguard tunnel before it counts
-                                   as dead (default 10)
+                                   as dead (default 300)
   AETHER_MASQUE_IDLE_SECS          how long a MASQUE tunnel may go without
                                    hearing from the edge before it is closed
                                    (default 300)
@@ -561,7 +561,7 @@ Environment variables:
                                    (default 30)
   AETHER_TCP_KEEPALIVE_SECS        idle time before a keep-alive checks that the
                                    other end of a connection is still there;
-                                   three unanswered ones close it (default 60)
+                                   three unanswered ones close it (default 300)
   AETHER_TCP_CONNECT_SECS          how long a connection through the tunnel may
                                    take to open (default 30)
   AETHER_REPROVISION               0 to stop replacing an identity Cloudflare has
